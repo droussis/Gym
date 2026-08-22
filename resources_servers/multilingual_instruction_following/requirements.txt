@@ -1,0 +1,14 @@
+-e nemo-gym[dev] @ ../../
+git+https://github.com/abukharin-nv/verifiable-instructions.git
+https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+pyyaml
+regex
+# fasttext 0.9.3 calls np.array(probs, copy=False), which raises on numpy 2.
+# This surfaces at predict() time, not at import, so an unpinned install fails
+# mid-run rather than at setup.
+numpy<2
+fasttext
+# Vendors lid.176.ftz verbatim. The model is CC-BY-SA and therefore NOT committed
+# to this repo; setup_lid.py resolves it from here when dl.fbaipublicfiles.com is
+# unreachable, which is the common case behind a corporate egress proxy.
+ftlid

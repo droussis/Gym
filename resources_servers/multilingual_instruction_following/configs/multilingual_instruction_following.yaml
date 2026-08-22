@@ -1,0 +1,26 @@
+multilingual_instruction_following:
+  resources_servers:
+    multilingual_instruction_following:
+      entrypoint: app.py
+      domain: instruction_following
+      verified: false
+      description: Multilingual instruction following for Latin/Cyrillic/Greek scripts, correcting the English-only assumptions in the IFEval-G checkers and gating each constraint on whether it is meaningful in the row's language
+      value: Improve instruction following in non-English EU languages
+      default_language: en
+      strict_eligibility: true
+      num_processes: 32
+
+multilingual_instruction_following_simple_agent:
+  responses_api_agents:
+    simple_agent:
+      entrypoint: app.py
+      resources_server:
+        type: resources_servers
+        name: multilingual_instruction_following
+      model_server:
+        type: responses_api_models
+        name: policy_model
+      datasets:
+      - name: example
+        type: example
+        jsonl_fpath: resources_servers/multilingual_instruction_following/data/example.jsonl
